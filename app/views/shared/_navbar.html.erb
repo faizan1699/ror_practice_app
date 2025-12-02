@@ -13,7 +13,7 @@
       <div class="flex items-center space-x-4">
         <% if user_signed_in? %>
           <div class="flex items-center space-x-4">
-            <%= link_to "Products", products_index_path, class: "text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150" %>
+            <%= link_to "Products", products_path, class: "text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150" %>
             <%= link_to "Edit Profile", edit_user_registration_path, class: "text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150" %>
             <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-150 cursor-pointer" %>
           </div>
