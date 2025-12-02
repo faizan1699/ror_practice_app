@@ -1,0 +1,30 @@
+<nav class="bg-white shadow-lg">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16">
+      <div class="flex items-center">
+        <%= link_to root_path, class: "flex items-center space-x-2" do %>
+          <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-lg">A</span>
+          </div>
+          <span class="text-xl font-bold text-gray-900">AuthApp</span>
+        <% end %>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <% if user_signed_in? %>
+          <div class="flex items-center space-x-4">
+            <%= link_to "Products", products_index_path, class: "text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150" %>
+            <%= link_to "Edit Profile", edit_user_registration_path, class: "text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150" %>
+            <%= button_to "Sign Out", destroy_user_session_path, method: :delete, class: "bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-150 cursor-pointer" %>
+          </div>
+        <% else %>
+          <div class="flex items-center space-x-4">
+            <%= link_to "Log in", new_user_session_path, class: "text-gray-700 hover:text-indigo-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150" %>
+            <%= link_to "Sign up", new_user_registration_path, class: "bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md text-sm font-medium transition duration-150" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</nav>
+
